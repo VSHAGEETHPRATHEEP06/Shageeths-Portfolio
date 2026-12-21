@@ -11,6 +11,9 @@ import { cn } from "../ui";
  * [data-pin-drift] elements rise a little over the same stretch, for depth. Anything inside still
  * waiting for its reveal is shown when the pin starts, since part of the block may sit low on screen.
  * With Reduce Motion nothing is pinned and each window shows the top of its page.
+ *
+ * The pin is wrapped in a plain block on purpose: inside a flex container GSAP adds no spacing
+ * after a pin by default, and the next section would scroll up over the held frames.
  */
 export function PinScroll({ children, className }: { children: ReactNode; className?: string }) {
   const root = useRef<HTMLDivElement>(null);
@@ -40,6 +43,7 @@ export function PinScroll({ children, className }: { children: ReactNode; classN
             start,
             end: () => `+=${distance()}`,
             pin: true,
+            pinSpacing: true,
             scrub: 0.4,
             anticipatePin: 1,
             refreshPriority: 1,
@@ -55,8 +59,10 @@ export function PinScroll({ children, className }: { children: ReactNode; classN
   );
 
   return (
-    <div ref={root} className={cn("relative", className)}>
-      {children}
+    <div>
+      <div ref={root} className={cn("relative", className)}>
+        {children}
+      </div>
     </div>
   );
 }
