@@ -2,43 +2,55 @@ import Image from "next/image";
 import { shots, type Shot } from "@/content/media";
 import { BrowserFrame, Caption, PhoneFrame, TabletFrame } from "./Frames";
 import { Parallax } from "./motion/Parallax";
+import { PinScroll } from "./motion/PinScroll";
 import { ScrollShot } from "./motion/ScrollShot";
 import { TestReport } from "./Research";
 
 /*
- * The pictures on each project page. Whole pages scroll inside their browser windows as you
- * scroll, and the phones float over them at a different speed.
+ * The pictures on each project page. Websites are held still once fully on screen while their
+ * pages scroll inside the browser and phone; other tall screens scroll as they pass, and the
+ * phones float over them at a different speed.
  */
 
 const DESKTOP_SIZES = "(min-width: 1440px) 1180px, (min-width: 768px) 84vw, 100vw";
 const PHONE_SIZES = "(min-width: 768px) 300px, 34vw";
 
-/** A website: the desktop page in a browser window, the phone page floating in front of it. */
+/**
+ * A website: the desktop page in a browser window, the phone page in front of it. The block is
+ * sized to fit one screen below the header, then pinned while both pages scroll inside their frames.
+ * With Reduce Motion nothing is pinned; the frames scroll by hand instead.
+ */
 function Site({ url, desktop, phone, label, note }: { url: string; desktop: Shot; phone: Shot; label: string; note: string }) {
   return (
-    <figure className="flex flex-col gap-5">
-      <div className="relative pr-[12%] pb-[14%] md:pr-[16%] md:pb-[10%]">
-        <div data-reveal="clip" suppressHydrationWarning>
-          <BrowserFrame url={url}>
-            <ScrollShot className="aspect-[16/10]">
-              <Image src={desktop.src} alt={desktop.alt} sizes={DESKTOP_SIZES} placeholder="blur" className="block h-auto w-full" />
-            </ScrollShot>
-          </BrowserFrame>
-        </div>
-        <Parallax y={70} className="absolute right-0 bottom-0 w-[34%] max-w-[300px] md:w-[24%]">
-          <div data-reveal="scale" suppressHydrationWarning className="[--d:450ms]">
-            <PhoneFrame>
-              <ScrollShot className="aspect-[390/844]">
-                <Image src={phone.src} alt={phone.alt} sizes={PHONE_SIZES} placeholder="blur" className="block h-auto w-full" />
-              </ScrollShot>
-            </PhoneFrame>
+    <PinScroll>
+      <figure className="flex w-full max-w-[calc((100svh-200px)*1.6)] flex-col gap-5">
+        <div className="relative pr-[12%] pb-[14%] md:pr-[16%] md:pb-[10%]">
+          <div data-reveal="clip" suppressHydrationWarning>
+            <BrowserFrame url={url}>
+              <div className="relative aspect-[16/10] overflow-hidden motion-reduce:overflow-y-auto">
+                <div data-pin-page className="will-change-transform">
+                  <Image src={desktop.src} alt={desktop.alt} sizes={DESKTOP_SIZES} placeholder="blur" className="block h-auto w-full" />
+                </div>
+              </div>
+            </BrowserFrame>
           </div>
-        </Parallax>
-      </div>
-      <figcaption data-reveal suppressHydrationWarning>
-        <Caption label={label}>{note}</Caption>
-      </figcaption>
-    </figure>
+          <div data-pin-drift className="absolute right-0 bottom-0 w-[34%] max-w-[300px] md:w-[24%]">
+            <div data-reveal="scale" suppressHydrationWarning className="[--d:450ms]">
+              <PhoneFrame>
+                <div className="relative aspect-[390/844] overflow-hidden motion-reduce:overflow-y-auto">
+                  <div data-pin-page className="will-change-transform">
+                    <Image src={phone.src} alt={phone.alt} sizes={PHONE_SIZES} placeholder="blur" className="block h-auto w-full" />
+                  </div>
+                </div>
+              </PhoneFrame>
+            </div>
+          </div>
+        </div>
+        <figcaption data-reveal suppressHydrationWarning>
+          <Caption label={label}>{note}</Caption>
+        </figcaption>
+      </figure>
+    </PinScroll>
   );
 }
 
@@ -186,7 +198,7 @@ function HinduCollege() {
               </PhoneFrame>
             </Parallax>
             <span className="label text-center text-[9px] text-fg-2 md:text-[10px]">
-              <span className="text-lime">{role}</span> {label}
+              <span className="text-accent">{role}</span> {label}
             </span>
           </li>
         ))}
@@ -237,7 +249,7 @@ export function MetaChargeFlow() {
             </PhoneFrame>
           </Parallax>
           <span className="label text-center text-[9px] text-fg-2 md:text-[10px]">
-            <span className="text-lime">0{i + 1}</span> {label}
+            <span className="text-accent">0{i + 1}</span> {label}
           </span>
         </li>
       ))}

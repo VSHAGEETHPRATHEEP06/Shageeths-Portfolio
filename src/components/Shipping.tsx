@@ -1,12 +1,16 @@
 import { site } from "@/content/site";
-import { getActivity } from "@/lib/github";
+import { getActivity, getRepos } from "@/lib/github";
 import { ArrowUpRight } from "./icons";
 import { CountUp } from "./motion/CountUp";
 import { Parallax } from "./motion/Parallax";
 import { cn, SectionHead } from "./ui";
 
-const SHADE = ["bg-white/[0.05]", "bg-[#3a4d12]", "bg-[#6b8f17]", "bg-[#a6d424]", "bg-lime"];
+// Contribution levels, from empty to the accent blue (the middle steps are deeper blues from the MetaSyntax logo).
+const SHADE = ["bg-white/[0.05]", "bg-[#0b2f3d]", "bg-[#0b5a78]", "bg-[#0a93be]", "bg-accent"];
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+// GitHub's own language colours.
+const LANG: Record<string, string> = { Java: "#b07219", TypeScript: "#3178c6", JavaScript: "#f1e05a", "C#": "#178600", Python: "#3572a5", HTML: "#e34c26" };
+const monthYear = (iso: string) => `${MONTHS[new Date(iso).getUTCMonth()]} ${new Date(iso).getUTCFullYear()}`;
 
 function streaks(days: number[]) {
   let longest = 0, run = 0;
@@ -17,9 +21,9 @@ function streaks(days: number[]) {
   return { longest };
 }
 
-/** "Shipping activity": the public GitHub contribution calendar, read once a day. */
+/** "Shipping activity": the GitHub contribution calendar and a few public repositories, read once a day. */
 export async function Shipping() {
-  const { days, start, total, real } = await getActivity();
+  const [{ days, start, total, real }, repos] = await Promise.all([getActivity(), getRepos()]);
   const weeks: number[][] = [];
   for (let i = 0; i < days.length; i += 7) weeks.push(days.slice(i, i + 7));
   const mobileFrom = Math.max(0, weeks.length - 26);
@@ -99,11 +103,58 @@ export async function Shipping() {
             href={site.github.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="label col-span-3 flex items-center gap-2 text-[11px] text-fg-2 hover:text-lime xl:col-span-1"
+            className="label col-span-3 flex items-center gap-2 text-[11px] text-fg-2 hover:text-accent xl:col-span-1"
           >
             Open GitHub <ArrowUpRight size={13} />
           </a>
         </Parallax>
+      </div>
+
+      <div className="flex flex-col gap-6 md:pl-20">
+        <div className="flex items-baseline justify-between gap-4 border-t border-line pt-5" data-reveal suppressHydrationWarning>
+          <h3 className="text-[22px] font-semibold tracking-[-0.025em]">Public repositories</h3>
+          <a
+            href={`${site.github.url}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="label flex items-center gap-2 text-[10px] text-fg-3 hover:text-accent"
+          >
+            All on GitHub <ArrowUpRight size={12} />
+          </a>
+        </div>
+        <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {repos.map((r, k) => (
+            <li key={r.name} data-reveal="scale" suppressHydrationWarning style={{ ["--d" as string]: `${(k % 3) * 80}ms` }}>
+              <a
+                href={r.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col gap-3 rounded-[20px] border border-line bg-surface p-5 transition-colors hover:border-line-strong"
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="truncate font-mono text-[14px] text-fg group-hover:text-accent">{r.name}</span>
+                  <ArrowUpRight size={14} className="shrink-0 text-fg-3 group-hover:text-accent" />
+                </span>
+                {r.description && <span className="line-clamp-3 text-[14px] leading-6 text-fg-2">{r.description}</span>}
+                <span className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 font-mono text-[11px] text-fg-3">
+                  {r.language && (
+                    <span className="flex items-center gap-1.5">
+                      <span className="size-2 rounded-full" style={{ background: LANG[r.language] ?? "var(--fg-3)" }} aria-hidden />
+                      {r.language}
+                    </span>
+                  )}
+                  {r.stars != null && (
+                    <span>
+                      <span aria-hidden>★</span> {r.stars}
+                      <span className="sr-only"> {r.stars === 1 ? "star" : "stars"}</span>
+                    </span>
+                  )}
+                  {r.pushed && <span>Updated {monthYear(r.pushed)}</span>}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

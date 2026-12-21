@@ -6,7 +6,7 @@ import { cn } from "../ui";
 
 /**
  * A window onto a tall screenshot: as the window scrolls up the screen, the page inside it
- * scrolls too, from its top to its bottom. With Reduce Motion it simply shows the top.
+ * scrolls too, from its top to its bottom. With Reduce Motion it doesn't move; the window scrolls by hand.
  */
 export function ScrollShot({ children, className }: { children: ReactNode; className?: string }) {
   const frame = useRef<HTMLDivElement>(null);
@@ -29,7 +29,7 @@ export function ScrollShot({ children, className }: { children: ReactNode; class
   );
 
   return (
-    <div ref={frame} className={cn("relative overflow-hidden", className)}>
+    <div ref={frame} className={cn("relative overflow-hidden motion-reduce:overflow-y-auto", className)}>
       <div ref={inner} className="will-change-transform">
         {children}
       </div>

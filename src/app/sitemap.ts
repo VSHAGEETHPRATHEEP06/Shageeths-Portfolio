@@ -6,7 +6,7 @@ import { abs } from "@/lib/seo";
 /** Every page, with its pictures, so search engines can index the screenshots too. */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = site.updated;
-  const sections = ["work", "experience", "research", "about", "contact", "shipping"];
+  const sections = ["work", "shipping", "experience", "stack", "research", "decisions", "about", "contact"];
   // Each project's screenshots, by slug (media.ts groups them under shorter keys).
   const pictures: Record<string, string[]> = {
     metacharge: Object.values(shots.metacharge).map((s) => abs(s.src.src)),

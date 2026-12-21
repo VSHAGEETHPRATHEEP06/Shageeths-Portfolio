@@ -81,7 +81,7 @@ export function Header() {
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="site-menu"
-            className="label ml-auto rounded-full border border-line-strong bg-surface px-6 py-3.5 text-[11px] text-fg transition-colors hover:border-lime hover:text-lime md:ml-4"
+            className="label ml-auto rounded-full border border-line-strong bg-surface px-6 py-3.5 text-[11px] text-fg transition-colors hover:border-accent hover:text-accent md:ml-4"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -108,22 +108,22 @@ export function Header() {
                   className="group grid grid-cols-[56px_minmax(0,1fr)_auto] items-center py-3 md:py-4"
                   style={{ transitionDelay: open ? `${60 + i * 40}ms` : "0ms" }}
                 >
-                  <span className="font-mono text-xs text-fg-3 group-hover:text-lime">{n.num}</span>
+                  <span className="font-mono text-xs text-fg-3 group-hover:text-accent">{n.num}</span>
                   <span className="text-[40px] leading-none font-bold tracking-[-0.045em] text-fg-dim transition-colors group-hover:text-fg md:text-[64px]">
                     {n.label}
                   </span>
-                  <ArrowUpRight size={22} className="text-fg-3 transition-colors group-hover:text-lime" />
+                  <ArrowUpRight size={22} className="text-fg-3 transition-colors group-hover:text-accent" />
                 </Link>
               </li>
             ))}
           </ol>
           <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a href={`mailto:${site.email}`} className="rounded-full bg-lime px-6 py-3.5 font-mono text-sm text-on-lime">
+            <a href={`mailto:${site.email}`} className="rounded-full bg-accent px-6 py-3.5 font-mono text-sm text-on-accent">
               {site.email}
             </a>
-            <a href={site.github.url} target="_blank" rel="noopener noreferrer" className="label text-fg-2 hover:text-lime">GitHub ↗</a>
-            <a href={site.linkedin.url} target="_blank" rel="noopener noreferrer" className="label text-fg-2 hover:text-lime">LinkedIn ↗</a>
-            <a href={site.cvPath} download className="label text-fg-2 hover:text-lime">CV ↓</a>
+            <a href={site.github.url} target="_blank" rel="noopener noreferrer" className="label text-fg-2 hover:text-accent">GitHub ↗</a>
+            <a href={site.linkedin.url} target="_blank" rel="noopener noreferrer" className="label text-fg-2 hover:text-accent">LinkedIn ↗</a>
+            <a href={site.cvPath} download className="label text-fg-2 hover:text-accent">CV ↓</a>
           </div>
         </nav>
       </div>

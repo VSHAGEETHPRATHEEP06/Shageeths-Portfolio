@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment } from "react";
+import { CaseStudy } from "@/components/CaseStudy";
 import { ArrowLeft, ArrowUpRight } from "@/components/icons";
 import { JsonLd } from "@/components/JsonLd";
 import { Chars } from "@/components/motion/Chars";
@@ -10,7 +11,7 @@ import { MetaChargeFlow, Showcase } from "@/components/Showcase";
 import { Simulator } from "@/components/Simulator";
 import { LiveDot, NextLink, Tag } from "@/components/ui";
 import { brand } from "@/content/brand";
-import { metacharge, projects } from "@/content/site";
+import { caseStudies, decisions, metacharge, projects } from "@/content/site";
 import { fitDisplay } from "@/lib/fit";
 import { pageMetadata, projectSchema } from "@/lib/seo";
 
@@ -50,7 +51,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <ArrowLeft size={13} /> All work
         </Link>
         <div className="grid gap-6 md:grid-cols-[80px_minmax(0,1fr)]">
-          <span className="fade-load font-mono text-[12px] tracking-[0.12em] text-lime [--d:80ms] md:pt-4">({String(i + 1).padStart(2, "0")})</span>
+          <span className="fade-load font-mono text-[12px] tracking-[0.12em] text-accent [--d:80ms] md:pt-4">({String(i + 1).padStart(2, "0")})</span>
           <div className="@container flex flex-col gap-6">
             <h1 className="display" style={{ fontSize: fitDisplay(p.title) }}>
               <Chars text={p.title} on="load" delay={120} />
@@ -74,7 +75,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           </p>
           <ul data-reveal suppressHydrationWarning className="flex flex-col gap-4">
             {p.points.map((pt, k) => (
-              <li key={pt} style={{ ["--k" as string]: k }} className="seq relative pl-6 text-[16px] leading-7 text-fg-2 before:absolute before:top-[12px] before:left-0 before:size-1.5 before:rounded-full before:bg-lime">
+              <li key={pt} style={{ ["--k" as string]: k }} className="seq relative pl-6 text-[16px] leading-7 text-fg-2 before:absolute before:top-[12px] before:left-0 before:size-1.5 before:rounded-full before:bg-accent">
                 {pt}
               </li>
             ))}
@@ -101,7 +102,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 font-mono text-[13px] text-on-lime"
+                    className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-3 font-mono text-[13px] text-on-accent"
                   >
                     {l.label} <ArrowUpRight size={14} />
                   </a>
@@ -112,11 +113,11 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           {p.logo && (
             <div data-reveal suppressHydrationWarning className="flex flex-col gap-3 border-t border-line pt-5 [--d:360ms]">
               <span className="label text-[10px] text-fg-3">Logo</span>
-              <div className="flex items-center justify-center rounded-[20px] bg-white px-8 py-7">
+              <div className="flex items-center justify-center rounded-[20px] border border-line bg-surface px-8 py-7">
                 <Image
-                  src={brand[p.logo].logo.src}
-                  width={brand[p.logo].logo.width}
-                  height={brand[p.logo].logo.height}
+                  src={brand[p.logo].logoOnDark.src}
+                  width={brand[p.logo].logoOnDark.width}
+                  height={brand[p.logo].logoOnDark.height}
                   alt={`${brand[p.logo].name} logo`}
                   sizes="220px"
                   className="h-auto w-full max-w-[220px]"
@@ -157,7 +158,7 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
                         style={{ ["--d" as string]: `${n * 110}ms` }}
                         className="rounded-[20px] border border-line bg-surface p-4"
                       >
-                        <span className="font-mono text-[12px] text-lime">{ph}</span>
+                        <span className="font-mono text-[12px] text-accent">{ph}</span>
                         <p className="mt-2 text-[13px] leading-5 text-fg-2">{t}</p>
                       </li>
                     ))}
@@ -170,6 +171,12 @@ export default async function ProjectPage({ params }: PageProps<"/work/[slug]">)
           <Showcase slug={p.slug} />
         )}
       </div>
+
+      {caseStudies[p.slug] && (
+        <div className="px-5 md:px-10 md:pl-[120px]">
+          <CaseStudy study={caseStudies[p.slug]} decisions={p.slug === "trucketa" ? decisions.items.length : undefined} />
+        </div>
+      )}
 
       <NextLink href={`/work/${next.slug}`} label={next.title} />
     </article>

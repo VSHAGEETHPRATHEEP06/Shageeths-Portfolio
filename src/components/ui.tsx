@@ -33,7 +33,7 @@ export function SectionHead({
       </Parallax>
       <Parallax y={-24}>
         <div className="grid grid-cols-[80px_minmax(0,1fr)_auto] items-baseline max-md:grid-cols-1 max-md:gap-y-3" data-reveal suppressHydrationWarning>
-          <span className="font-mono text-[11px] tracking-[0.12em] text-lime md:text-[12px]">({num})</span>
+          <span className="font-mono text-[11px] tracking-[0.12em] text-accent md:text-[12px]">({num})</span>
           <div className="flex flex-col gap-4">
             {eyebrow && <span className="label text-fg-3">{eyebrow}</span>}
             {title && (
@@ -58,7 +58,7 @@ export function Pill({ children, className }: { children: ReactNode; className?:
 }
 
 export function LiveDot({ className }: { className?: string }) {
-  return <span className={cn("size-2 shrink-0 animate-pulse-dot rounded-full bg-lime", className)} aria-hidden />;
+  return <span className={cn("size-2 shrink-0 animate-pulse-dot rounded-full bg-accent", className)} aria-hidden />;
 }
 
 export function Tag({ children, className, style }: { children: ReactNode; className?: string; style?: CSSProperties }) {
@@ -78,7 +78,7 @@ export function NextLink({ href, label }: { href: string; label: string }) {
         <span>
           <Chars text={label} step={28} />
         </span>
-        <span className="text-lime transition-transform duration-300 group-hover:translate-x-2">→</span>
+        <span className="text-accent transition-transform duration-300 group-hover:translate-x-2">→</span>
       </span>
     </Link>
   );

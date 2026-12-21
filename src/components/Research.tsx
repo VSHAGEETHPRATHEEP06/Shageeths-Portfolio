@@ -11,12 +11,12 @@ export function TestReport() {
       <div className="rounded-[24px] border border-line bg-surface p-5 md:p-6">
         <div className="mb-4 flex items-center justify-between">
           <span className="text-[15px] font-semibold">Test report</span>
-          <span className="rounded-full bg-lime px-2.5 py-0.5 font-mono text-[10px] text-on-lime">{research.report.length} passed</span>
+          <span className="rounded-full bg-accent px-2.5 py-0.5 font-mono text-[10px] text-on-accent">{research.report.length} passed</span>
         </div>
         <ul>
           {research.report.map(([k, v], i) => (
             <li key={k} className="seq flex items-center gap-3 border-t border-line py-3.5" style={{ ["--k" as string]: i }}>
-              <Check size={14} className="tick shrink-0 text-lime" style={{ ["--k" as string]: i }} />
+              <Check size={14} className="tick shrink-0 text-accent" style={{ ["--k" as string]: i }} />
               <span className="flex-1 text-[14px] text-fg-2">{k}</span>
               <span className="font-mono text-[13px] whitespace-nowrap text-fg">{v}</span>
             </li>
@@ -42,7 +42,7 @@ export function TestReport() {
 export function Research() {
   return (
     <section id="research" aria-labelledby="research-title" className="flex flex-col gap-10 px-5 md:gap-14 md:px-10">
-      <SectionHead num="05" id="research" title="Research" meta="University of Ruhuna" />
+      <SectionHead num="06" id="research" title="Research" meta="University of Ruhuna" />
 
       <div className="grid gap-10 md:pl-20 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] xl:gap-16">
         <div className="flex flex-col gap-6" data-reveal suppressHydrationWarning>
@@ -56,7 +56,7 @@ export function Research() {
             ))}
           </div>
           <p className="seq label text-[10px] text-fg-3" style={{ ["--k" as string]: 6 }}>{research.meta}</p>
-          <Link href="/work/traces" className="seq label flex w-fit items-center gap-2 text-[11px] text-fg hover:text-lime" style={{ ["--k" as string]: 7 }}>
+          <Link href="/work/traces" className="seq label flex w-fit items-center gap-2 text-[11px] text-fg hover:text-accent" style={{ ["--k" as string]: 7 }}>
             Read more <ArrowUpRight size={13} />
           </Link>
         </div>

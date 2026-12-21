@@ -36,7 +36,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 4, color: "#a6a6a2" }}>
           <span>SELECTED WORK</span>
-          <span style={{ color: "#d4ff3a" }}>{`(${String(i + 1).padStart(2, "0")})`}</span>
+          <span style={{ color: "#0ecbf7" }}>{`(${String(i + 1).padStart(2, "0")})`}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div style={{ fontSize: titleSize, fontWeight: 800, letterSpacing: -titleSize * 0.05, lineHeight: 0.95 }}>{p.title}</div>

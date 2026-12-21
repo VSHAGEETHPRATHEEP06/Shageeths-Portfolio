@@ -10,11 +10,11 @@ import { LiveDot, SectionHead } from "./ui";
 export function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="flex flex-col gap-12 px-5 md:gap-16 md:px-10">
-      <SectionHead num="06" id="about" eyebrow="About" />
+      <SectionHead num="08" id="about" eyebrow="About" />
 
       <div className="flex flex-col gap-14 md:pl-20 md:gap-20">
         <h2 id="about-title" className="max-w-[16ch] text-[44px] leading-[1.02] font-bold tracking-[-0.045em] md:text-[64px] xl:text-[60px]">
-          <ScrubWords parts={[{ text: about.headA }, { text: about.headB, className: "text-lime" }]} />
+          <ScrubWords parts={[{ text: about.headA }, { text: about.headB, className: "text-accent" }]} />
         </h2>
 
         <div className="grid gap-10 md:grid-cols-3 md:gap-8">

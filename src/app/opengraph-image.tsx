@@ -26,11 +26,11 @@ export default async function OgImage() {
           <div style={{ display: "flex", fontSize: 20, letterSpacing: 4, color: "#a6a6a2" }}>{site.location.toUpperCase()}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <div style={{ fontSize: 150, fontWeight: 800, letterSpacing: -8, lineHeight: 0.9 }}>{site.first}</div>
-            <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1.5, marginTop: 14, color: "#d4ff3a" }}>{site.role}</div>
+            <div style={{ fontSize: 44, fontWeight: 800, letterSpacing: -1.5, marginTop: 14, color: "#0ecbf7" }}>{site.role}</div>
             <div style={{ fontSize: 28, marginTop: 26, maxWidth: 620, lineHeight: 1.3, color: "#d0d0cc" }}>{hero.intro}</div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 22, letterSpacing: 4 }}>
-            <div style={{ width: 14, height: 14, borderRadius: 7, background: "#d4ff3a" }} />
+            <div style={{ width: 14, height: 14, borderRadius: 7, background: "#0ecbf7" }} />
             <span>{`NOW BUILDING: ${hero.building.toUpperCase()}`}</span>
           </div>
         </div>
@@ -40,7 +40,7 @@ export default async function OgImage() {
             width={380}
             height={380}
             alt=""
-            style={{ borderRadius: 190, border: "6px solid #d4ff3a", objectFit: "cover" }}
+            style={{ borderRadius: 190, border: "6px solid #0ecbf7", objectFit: "cover" }}
           />
         </div>
       </div>

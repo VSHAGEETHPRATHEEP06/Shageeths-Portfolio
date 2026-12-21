@@ -13,11 +13,11 @@ export function Faq() {
       <div className="border-t border-line" data-reveal suppressHydrationWarning>
         {faq.map(([q, a], i) => (
           <details key={q} className="seq group border-b border-line" style={{ ["--k" as string]: i }}>
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-semibold tracking-[-0.02em] transition-colors hover:text-lime md:text-[20px] [&::-webkit-details-marker]:hidden">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-semibold tracking-[-0.02em] transition-colors hover:text-accent md:text-[20px] [&::-webkit-details-marker]:hidden">
               <span>{q}</span>
               <span
                 aria-hidden
-                className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong font-mono text-[15px] text-fg-2 transition-transform duration-300 group-open:rotate-45 group-open:border-lime group-open:text-lime"
+                className="flex size-8 shrink-0 items-center justify-center rounded-full border border-line-strong font-mono text-[15px] text-fg-2 transition-transform duration-300 group-open:rotate-45 group-open:border-accent group-open:text-accent"
               >
                 +
               </span>

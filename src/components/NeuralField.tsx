@@ -5,10 +5,10 @@ import { cn } from "./ui";
 
 /**
  * The "neural field": a slowly turning cloud of points joined to their nearest neighbours,
- * a few of them lime. Three.js is loaded lazily; without WebGL only the soft glow shows,
+ * a few of them in the accent colour. Three.js is loaded lazily; without WebGL only the soft glow shows,
  * and with Reduce Motion on the field is drawn once and stays still.
  */
-export function NeuralField({ className, density = 1, lime = 0.08 }: { className?: string; density?: number; lime?: number }) {
+export function NeuralField({ className, density = 1, accentShare = 0.08 }: { className?: string; density?: number; accentShare?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -41,7 +41,7 @@ export function NeuralField({ className, density = 1, lime = 0.08 }: { className
       const size = new Float32Array(N);
       const seed = new Float32Array(N);
       const white = new THREE.Color("#ecece8");
-      const accent = new THREE.Color("#d4ff3a");
+      const accent = new THREE.Color("#0ecbf7"); // --accent in globals.css
       for (let i = 0; i < N; i++) {
         const u = Math.random() * 2 - 1;
         const th = Math.random() * Math.PI * 2;
@@ -50,7 +50,7 @@ export function NeuralField({ className, density = 1, lime = 0.08 }: { className
         pos[i * 3] = r * s * Math.cos(th) * 1.15;
         pos[i * 3 + 1] = r * u * 0.92;
         pos[i * 3 + 2] = r * s * Math.sin(th);
-        const c = Math.random() < lime ? accent : white;
+        const c = Math.random() < accentShare ? accent : white;
         col.set([c.r, c.g, c.b], i * 3);
         size[i] = Math.random() < 0.12 ? 2.6 + Math.random() * 1.6 : 1.1 + Math.random() * 1.2;
         seed[i] = Math.random() * 100;
@@ -161,11 +161,11 @@ export function NeuralField({ className, density = 1, lime = 0.08 }: { className
       disposed = true;
       cleanup();
     };
-  }, [density, lime]);
+  }, [density, accentShare]);
 
   return (
     <div className={cn("pointer-events-none", className)} aria-hidden>
-      <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgba(110,150,20,0.32),rgba(60,90,10,0.12)_55%,transparent)]" />
+      <div className="absolute inset-[8%] rounded-full bg-[radial-gradient(closest-side,rgba(10,140,190,0.3),rgba(6,70,100,0.12)_55%,transparent)]" />
       <div ref={ref} className="absolute inset-0" />
     </div>
   );

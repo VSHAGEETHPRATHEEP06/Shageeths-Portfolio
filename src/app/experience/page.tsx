@@ -17,7 +17,7 @@ export default function Page() {
       {/* The section's own heading is an h2 (it is shared with the home page); this page's h1 names it. */}
       <h1 className="sr-only">Shageeth Pratheep&apos;s experience</h1>
       <Experience />
-      <NextLink href="/research" label="Research" />
+      <NextLink href="/stack" label="Stack" />
     </div>
   );
 }

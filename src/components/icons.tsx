@@ -38,7 +38,7 @@ export const Check = (p: P) => (
 export const Play = (p: P) => (
   <svg {...base(p)}><path d="M7 5l12 7-12 7z" /></svg>
 );
-/** Four-point star used between words in the lime band. */
+/** Four-point star used between words in the accent band. */
 export const Spark = ({ size = 16, ...rest }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden {...rest}>
     <path d="M12 0c.6 6.2 5.8 11.4 12 12-6.2.6-11.4 5.8-12 12-.6-6.2-5.8-11.4-12-12C6.2 11.4 11.4 6.2 12 0Z" />

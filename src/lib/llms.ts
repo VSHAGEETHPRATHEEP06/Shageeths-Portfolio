@@ -1,4 +1,5 @@
-import { about, experience, faq, metacharge, projects, research, site } from "@/content/site";
+import { about, caseStudies, decisions, experience, faq, metacharge, openSource, projects, research, site, stack } from "@/content/site";
+import { diagrams } from "@/content/diagrams";
 import { abs } from "./seo";
 
 /*
@@ -32,10 +33,12 @@ export function llmsIndex(): string {
     "## Pages",
     "",
     `- [Home](${site.url}): every section on one page`,
+    `- [Shipping activity](${abs("/shipping")}): GitHub contributions and public repositories`,
     `- [Experience](${abs("/experience")}): roles, shown as a git log`,
+    `- [Stack](${abs("/stack")}): technical skills by area`,
     `- [Research](${abs("/research")}): TRACES, post-quantum defence for vehicle networks`,
+    `- [Engineering decisions](${abs("/decisions")}): TruckETA's ${decisions.items.length} architecture decision records`,
     `- [About](${abs("/about")}): background, focus and short answers`,
-    `- [Shipping activity](${abs("/shipping")}): public GitHub contributions`,
     `- [Contact](${abs("/contact")}): email, GitHub, LinkedIn and CV`,
     "",
     "## Optional",
@@ -60,7 +63,9 @@ export function llmsFull(): string {
     "",
     `Now: ${about.now.join("; ")}.`,
     "",
-    `Skills: ${site.skills.join(", ")}.`,
+    "## Stack",
+    "",
+    ...stack.map((g) => `- ${g.area}: ${g.items.join(", ")}`),
     "",
     "## Experience",
     "",
@@ -80,7 +85,16 @@ export function llmsFull(): string {
       `Stack: ${p.stack.join(", ")}.`,
       ...(p.links.length ? ["", `Links: ${p.links.map((l) => l.href).join(", ")}`] : []),
       "",
+      ...caseStudy(p.slug),
     ]),
+    `## Engineering decisions (TruckETA, ${decisions.repo})`,
+    "",
+    ...decisions.items.map(([num, file, title, line]) => `- ADR ${num}, ${title}: ${line} (${decisions.base}${num}-${file}.md)`),
+    "",
+    "## Public repositories",
+    "",
+    ...openSource.map((r) => `- ${site.github.url}/${r.name}${r.note ? `: ${r.note}` : ""}`),
+    "",
     "## Research",
     "",
     `### ${research.title}`,
@@ -99,6 +113,24 @@ export function llmsFull(): string {
     "",
     ...faq.flatMap(([q, a]) => [`### ${q}`, "", a, ""]),
   ].join("\n");
+}
+
+/** A project's case study as Markdown, or nothing. */
+function caseStudy(slug: string): string[] {
+  const c = caseStudies[slug];
+  if (!c) return [];
+  const list = (title: string, items: string[]) => [`#### ${title}`, "", ...items.map((i) => `- ${i}`), ""];
+  return [
+    "#### Case study: the problem",
+    "",
+    c.problem,
+    "",
+    ...list("Constraints", c.constraints),
+    ...list("Approach", c.approach),
+    ...list("Trade-offs", c.tradeoffs),
+    ...list("Result", c.result),
+    ...list(`Architecture: ${diagrams[c.diagram].title}`, [...diagrams[c.diagram].steps.map((t, i) => `${i + 1}. ${t}`), diagrams[c.diagram].note ?? ""].filter(Boolean)),
+  ];
 }
 
 export const textResponse = (body: string) =>

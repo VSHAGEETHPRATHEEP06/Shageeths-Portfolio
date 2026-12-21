@@ -9,7 +9,7 @@ import { Chevron } from "./icons";
 import { cn, SectionHead } from "./ui";
 
 const TYPE_COLOR: Record<string, string> = {
-  feat: "text-lime",
+  feat: "text-accent",
   research: "text-[#c084fc]",
   merge: "text-fg-2",
   init: "text-fg-3",
@@ -20,7 +20,7 @@ export function Experience() {
   const [open, setOpen] = useState<number | null>(0);
   const list = useRef<HTMLOListElement>(null);
 
-  // A lime line draws down the main lane of the graph as the log scrolls past.
+  // An accent line draws down the main lane of the graph as the log scrolls past.
   useGSAP(
     () => {
       gsap.matchMedia().add(MOTION_OK, () => {
@@ -40,10 +40,10 @@ export function Experience() {
 
       <div className="md:pl-20" data-reveal suppressHydrationWarning>
         <p className="mb-4 font-mono text-[12px] text-fg-3">
-          <span className="text-lime">$</span> git log --graph --oneline
+          <span className="text-accent">$</span> git log --graph --oneline
         </p>
         <ol ref={list} className="relative border-t border-line">
-          <span className="exp-line pointer-events-none absolute top-0 bottom-12 left-[7px] z-10 w-px origin-top bg-lime/70" aria-hidden />
+          <span className="exp-line pointer-events-none absolute top-0 bottom-12 left-[7px] z-10 w-px origin-top bg-accent/70" aria-hidden />
           {experience.map((c, i) => {
             const isOpen = open === i;
             const last = i === experience.length - 1;
@@ -63,7 +63,7 @@ export function Experience() {
                       className={cn(
                         "absolute top-1/2 size-[11px] -translate-y-1/2 rounded-full border-2 border-bg",
                         c.lane === 1 ? "left-[18px]" : "left-[2px]",
-                        c.head ? "bg-lime" : c.type === "research" ? "bg-[#c084fc]" : "bg-fg-2",
+                        c.head ? "bg-accent" : c.type === "research" ? "bg-[#c084fc]" : "bg-fg-2",
                       )}
                     />
                   </span>
@@ -72,7 +72,7 @@ export function Experience() {
                     <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
                       <span className={cn("font-mono text-[12px]", TYPE_COLOR[c.type])}>{c.type}:</span>
                       <span className="text-[19px] leading-tight font-semibold tracking-[-0.02em] md:text-[22px]">{c.title}</span>
-                      {c.head && <span className="rounded-full bg-lime px-2 py-0.5 font-mono text-[10px] text-on-lime">HEAD → main</span>}
+                      {c.head && <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] text-on-accent">HEAD → main</span>}
                     </span>
                     <span className="flex items-center gap-2 text-[14px] text-fg-2">
                       {c.logo && <Image src={brand[c.logo].mark} alt="" width={32} height={16} className="h-4 w-auto" />}
@@ -81,12 +81,12 @@ export function Experience() {
                     <span className="label mt-1 text-[10px] text-fg-3 md:hidden">{c.when}</span>
                   </span>
                   <span className="label text-[10px] whitespace-nowrap text-fg-3 max-md:hidden">{c.when}</span>
-                  <Chevron size={16} className={cn("text-fg-3 transition-transform duration-300 max-md:mt-1.5", isOpen && "rotate-90 text-lime")} />
+                  <Chevron size={16} className={cn("text-fg-3 transition-transform duration-300 max-md:mt-1.5", isOpen && "rotate-90 text-accent")} />
                 </button>
                 <div className={cn("grid transition-[grid-template-rows] duration-300", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
                   <ul className="overflow-hidden pl-[46px] md:pl-[134px]">
                     {c.details.map((d) => (
-                      <li key={d} className="relative max-w-[78ch] pb-3 pl-5 text-[15px] leading-6 text-fg-2 last:pb-6 before:absolute before:top-[11px] before:left-0 before:size-1 before:rounded-full before:bg-lime">
+                      <li key={d} className="relative max-w-[78ch] pb-3 pl-5 text-[15px] leading-6 text-fg-2 last:pb-6 before:absolute before:top-[11px] before:left-0 before:size-1 before:rounded-full before:bg-accent">
                         {d}
                       </li>
                     ))}

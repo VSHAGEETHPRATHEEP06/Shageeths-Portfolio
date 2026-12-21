@@ -9,7 +9,7 @@ import { LiveDot } from "./ui";
 
 export function Hero() {
   return (
-    <section aria-label="Introduction" className="relative isolate flex min-h-[min(100svh,980px)] flex-col justify-end pt-36 pb-14 md:pt-44 md:pb-16">
+    <section aria-label="Introduction" className="relative isolate flex min-h-[min(100svh,980px)] overflow-x-clip flex-col justify-end pt-36 pb-14 md:pt-44 md:pb-16">
       {/* As the hero scrolls away, the field sinks and fades, and the two names drift apart. */}
       <Parallax by="section" out={{ y: 240, opacity: 0.2 }} className="absolute inset-0 -z-10">
         <NeuralField className="absolute [mask-image:radial-gradient(closest-side,#000_72%,transparent)] top-[4%] right-[-30%] aspect-square w-[150%] md:top-[2%] md:right-[-14%] md:w-[95%] xl:top-[-4%] xl:right-[-6%] xl:w-[68%]" />
@@ -27,7 +27,7 @@ export function Hero() {
 
       <Parallax by="section" out={{ y: -70, opacity: 0 }}>
         <div className="fade-load mt-16 grid gap-8 px-5 [--d:950ms] md:mt-24 md:grid-cols-[80px_minmax(0,1fr)_auto] md:items-end md:px-10">
-          <span className="font-mono text-[12px] tracking-[0.12em] text-lime md:self-start md:pt-1.5">(01)</span>
+          <span className="font-mono text-[12px] tracking-[0.12em] text-accent md:self-start md:pt-1.5">(01)</span>
           <div className="flex flex-col gap-8">
             <p className="max-w-[34ch] text-[24px] leading-[1.4] text-fg md:text-[22px] md:leading-[1.45] xl:max-w-[30ch] xl:text-[19px]">
               {hero.intro} <span className="max-md:hidden">{hero.more}</span>
@@ -43,7 +43,7 @@ export function Hero() {
             <a href="#work" className="label flex items-center gap-2 text-[10px] text-fg-3 hover:text-fg">
               Scroll to explore <ArrowDown size={12} className="cue" />
             </a>
-            <Link href="/work/metacharge" className="inline-flex items-center gap-3 rounded-full border border-line-strong bg-surface px-5 py-3 transition-colors hover:border-lime">
+            <Link href="/work/metacharge" className="inline-flex items-center gap-3 rounded-full border border-line-strong bg-surface px-5 py-3 transition-colors hover:border-accent">
               <LiveDot className="size-1.5" />
               <span className="label text-[10px] text-fg">Now building: {hero.building}</span>
             </Link>
@@ -54,12 +54,13 @@ export function Hero() {
   );
 }
 
-/** The tilted lime band of skills. Two copies of the list scroll as one seamless loop. */
+/** The tilted accent band of skills. Two copies of the list scroll as one seamless loop. */
 export function Marquee() {
   const items = [...marquee, ...marquee];
   return (
-    <Parallax y={34} className="relative z-10">
-      <div className="relative -mx-[2%] -rotate-2 overflow-hidden bg-lime py-4 text-on-lime select-none md:py-5" aria-label={`Skills: ${marquee.join(", ")}`}>
+    // Clipped sideways only: the tilted band is wider than the screen and would widen the page on phones.
+    <Parallax y={34} className="relative z-10 overflow-x-clip">
+      <div className="relative -mx-[2%] -rotate-2 overflow-hidden bg-accent py-4 text-on-accent select-none md:py-5" aria-label={`Skills: ${marquee.join(", ")}`}>
         <div className="marquee flex">
           <MarqueeTrack className="marquee-track flex shrink-0 animate-marquee items-center gap-8 pr-8 md:gap-12 md:pr-12">
             {items.map((m, i) => (

@@ -77,9 +77,11 @@ export const nav = [
   { id: "work", label: "Work", num: "02" },
   { id: "shipping", label: "Shipping", num: "03" },
   { id: "experience", label: "Experience", num: "04" },
-  { id: "research", label: "Research", num: "05" },
-  { id: "about", label: "About", num: "06" },
-  { id: "contact", label: "Contact", num: "07" },
+  { id: "stack", label: "Stack", num: "05" },
+  { id: "research", label: "Research", num: "06" },
+  { id: "decisions", label: "Decisions", num: "07" },
+  { id: "about", label: "About", num: "08" },
+  { id: "contact", label: "Contact", num: "09" },
 ] as const;
 
 export const hero = {
@@ -430,4 +432,147 @@ export const faq: [question: string, answer: string][] = [
 export const contact = {
   heading: "Let's talk",
   text: "Open to software engineering work, collaborations and research conversations.",
+};
+
+/* ---------- stack, engineering decisions, open source, case studies ---------- */
+
+/** Skills by area, as in the master CV. `usedIn` names projects on this site that use them. */
+export const stack: { area: string; items: string[]; usedIn?: string[] }[] = [
+  {
+    area: "Java & Spring",
+    items: ["Java 25", "Spring Boot 4", "Spring Modulith", "Spring Security", "OAuth2 / JWT", "Spring Data JPA / Hibernate", "jOOQ", "Flyway"],
+    usedIn: ["splashplay-villa", "medusa", "trucketa"],
+  },
+  {
+    area: "Architecture",
+    items: ["REST / OpenAPI", "Modular monoliths", "Microservice boundaries", "Domain events", "Kafka · Kafka Streams", "Avro · Schema Registry", "Transactional outbox", "Idempotency", "State machines"],
+    usedIn: ["trucketa", "medusa", "splashplay-villa"],
+  },
+  {
+    area: "Databases",
+    items: ["PostgreSQL", "Schema design", "Constraints and indexing", "Row-level security", "Query tuning", "Redis", "MySQL", "MongoDB"],
+    usedIn: ["splashplay-villa", "trucketa", "medusa"],
+  },
+  { area: "Cloud & DevOps", items: ["AWS: EC2, ECR, S3", "Docker", "GitHub Actions CI/CD", "Linux", "Cloudflare"], usedIn: ["medusa", "trucketa"] },
+  { area: "Testing & quality", items: ["JUnit 5", "Testcontainers", "ArchUnit", "Playwright", "Code review", "ADRs"], usedIn: ["splashplay-villa", "medusa", "trucketa"] },
+  { area: "Front end & other", items: ["TypeScript", "React", "Next.js", "NestJS", "Python", "Agile / Scrum", "Jira"], usedIn: ["metasyntax-io", "medusa"] },
+  {
+    area: "Research & security",
+    items: ["Post-quantum cryptography", "Hyperledger Fabric", "NS-3 / SUMO", "Autoencoder IDS", "LLM-based anomaly detection", "SDN / V2X"],
+    usedIn: ["traces"],
+  },
+];
+
+/** TruckETA's architecture decision records, each in one line. Source: the repository's docs/adr. */
+export const decisions = {
+  repo: "https://github.com/VSHAGEETHPRATHEEP06/trucketa",
+  base: "https://github.com/VSHAGEETHPRATHEEP06/trucketa/blob/main/docs/adr/",
+  items: [
+    ["0001", "record-architecture-decisions", "Record architecture decisions", "Every decision with a real alternative gets a short record: context, decision, consequences. A changed decision gets a new record."],
+    ["0002", "java-25-and-spring-boot-4", "Java 25 and Spring Boot 4.2", "The current LTS and Spring Boot 4.2, as one Maven multi-module build."],
+    ["0003", "kafka-streams-for-stream-processing", "Kafka Streams for stream processing", "Stream processing runs as Kafka Streams inside a Spring Boot application."],
+    ["0004", "key-every-topic-by-route-id", "Key every tracking topic by routeId", "Every tracking topic is keyed by routeId with the same partition count, so they are co-partitioned."],
+    ["0005", "event-time-from-the-device-clock", "Event time from the device clock", "Windows and joins run on the device's clock; a late fix is counted but never moves a truck backwards."],
+    ["0006", "avro-with-schema-registry", "Avro with Schema Registry, BACKWARD", "Avro schemas live in one contracts module, with classes generated at build time and BACKWARD compatibility by default."],
+    ["0007", "delivery-guarantees", "At-least-once at the edge, exactly-once inside", "The ingest API answers 202 only once Kafka has every fix (acks=all), otherwise 503 and the device resends."],
+    ["0008", "topics-created-outside-the-applications", "Topics are created outside the applications", "Topics are infrastructure: created by one script, locally and in AWS, with auto-creation off on the broker."],
+    ["0009", "arrival-as-a-dwell-based-state-machine", "Arrival detection as a dwell-based state machine", "A stop is reached only on evidence, not one fix in a geofence: 0.3 false alerts per 100 stops, against 263."],
+    ["0010", "calibrated-delivery-windows", "Calibrated delivery windows", "Travel-time quantiles from history, and windows calibrated by split conformal prediction."],
+    ["0011", "redis-and-server-sent-events-for-the-live-map", "Redis and Server-Sent Events for the live map", "The latest plan and progress of each route in Redis, pushed to the map over SSE."],
+    ["0012", "replace-failed-stream-threads", "Replace failed stream threads", "A failed Streams thread is replaced; under exactly-once no fix is lost or counted twice."],
+    ["0013", "drop-device-resends-in-a-window-of-receive-time", "Drop device resends by pingId", "The first processor drops a copy received within 10 minutes, so a resent upload counts once."],
+    ["0014", "fix-history-in-postgresql-with-postgis", "History in PostgreSQL and PostGIS", "Every fix and stop change written once, in daily partitions kept for 14 days."],
+    ["0015", "travel-times-per-map-tile-and-hour", "Travel times per map tile and hour", "Zoom-16 map tiles instead of a road network; paces per tile and hour, built nightly, read as a GlobalKTable."],
+    ["0016", "why-etas-ran-late-far-ahead", "Why ETAs ran late far ahead", "Bias checked by the ETA's own horizon, time at stops and stops out of order: median error 1.2 min, against 4.8."],
+    ["0017", "delivery-windows-by-split-conformal-prediction", "Delivery windows per horizon", "Windows calibrated one horizon at a time, on the ETAs really shown: 89.6% coverage over eight test weeks."],
+    ["0018", "notifications-by-tolerance-and-rate-limit", "Notifications by tolerance and rate limit", "A new window only when the old one no longer holds, at most every 5 minutes: 1.48 window messages per stop."],
+    ["0019", "traces-with-the-opentelemetry-agent-metrics-in-prometheus", "Traces across the Kafka hops", "The OpenTelemetry Java agent traces every service with no code; metrics in Prometheus; both in Grafana."],
+    ["0020", "load-test-with-simulated-devices-and-a-shorter-session-timeout", "A load test with simulated devices", "Gatling drives one simulated device per truck; a 10 s session timeout cut recovery from 48 s to 12 s."],
+    ["0021", "progress-to-redis-in-one-script-call-per-batch", "One Redis script call per batch", "A poll's progress goes to Redis in one call: 99.8% of updates on the map within 0.5 s at 1,000 fixes/s."],
+    ["0022", "deploy-to-aws-with-terraform", "Deploy to AWS with Terraform", "ECS Fargate, MSK, ElastiCache and RDS in two Terraform roots. Proposed: checked in CI, not applied yet."],
+  ] as [num: string, file: string, title: string, line: string][],
+};
+
+/** Public repositories shown under Shipping, in this order. Language, stars and last push come from GitHub. */
+export const openSource: { name: string; note?: string }[] = [
+  { name: "trucketa", note: "Delivery tracking on Kafka Streams: ETAs, calibrated delivery windows and proof of arrival." },
+  { name: "Shageeths-Portfolio", note: "This site: Next.js 16, React 19, GSAP, Lenis and Three.js." },
+  { name: "AuthAPI" },
+  { name: "RBAC-System" },
+  { name: "pharmacy-inventory-system" },
+  { name: "BookManagement-System" },
+];
+
+export type CaseStudy = {
+  problem: string;
+  constraints: string[];
+  approach: string[];
+  tradeoffs: string[];
+  result: string[];
+  /** Its architecture diagram, in src/content/diagrams.ts. */
+  diagram: "trucketa" | "metacharge";
+};
+
+/** Case studies on the project pages. TruckETA: its README, architecture page and ADRs. MetaCharge: its requirements (v1.0, Dec 2026). */
+export const caseStudies: Record<string, CaseStudy> = {
+  trucketa: {
+    problem:
+      "Track thousands of trucks from GPS that arrives late, out of order and sometimes twice; give every stop a delivery window that really holds; and say a truck has arrived only when there is evidence.",
+    constraints: [
+      "Devices add noise and jumps, lose signal, upload their backlog after the live fix, and now and then send an upload twice.",
+      "A 90% delivery window has to contain the real arrival about 90% of the time.",
+      "A change should reach the customer within two seconds of the fix, and only when it matters.",
+      "Losing any single instance must not lose or double-count data.",
+    ],
+    approach: [
+      "Every tracking topic keyed by routeId and co-partitioned, with Avro contracts in Schema Registry.",
+      "Kafka Streams on event time: drop resends, position by the device clock, progress along the plan, two ETAs, calibrated windows and dwell-based arrival detection.",
+      "At-least-once at the edge (202 only after acks=all) and exactly-once inside the stream processing.",
+      "A nightly job learns travel times per map tile and hour from the PostGIS history; the Streams app reads them back as a GlobalKTable.",
+      "Redis and Server-Sent Events for the live map; OpenTelemetry traces across every Kafka hop.",
+    ],
+    tradeoffs: [
+      "Map tiles of about 600 m instead of a road network, so there is no map matching to build or maintain.",
+      "An arrival waits for evidence of a real stop instead of the first fix inside a geofence; false alerts fall from 263 to 0.3 per 100 stops.",
+      "A 10 s session timeout instead of Kafka's default 45 s, so the lag is back to normal 12 s after an instance dies, instead of 48.",
+      "Every number comes from simulated trucks on one laptop. None is from a real fleet yet.",
+    ],
+    result: [
+      "99.8% of updates on the map within 0.5 s at 1,000 fixes a second (p99 0.45 s).",
+      "ETA error, median / p90: 1.2 / 4.7 min, against 4.8 / 13.0 min for distance over speed.",
+      "The 90% window held 89.6% of arrivals over eight test weeks, 7.0 min wide on average.",
+      "0.3 false arrival alerts per 100 stops; a 75 m geofence gives 263.",
+      "Lag back to normal 12 s after killing one of two Streams instances under load.",
+    ],
+    diagram: "trucketa",
+  },
+  metacharge: {
+    problem:
+      "One app for EV drivers and charger owners in Sri Lanka: find a working charger, start in seconds, pay only for the energy used, and never be charged twice.",
+    constraints: [
+      "The charger is a black box: its firmware cannot be changed, and it speaks OCPP 1.6J over secure WebSocket.",
+      "Fewer than 50 chargers in year one, but the design must reach about 2,000 connectors without re-architecture.",
+      "Public sessions need internet at the site; only fleet RFID cards work offline.",
+      "The PUCSL Code of Practice and Sri Lanka's Personal Data Protection Act; no card data on our servers.",
+      "Targets: 97% of starts succeed, 97% charger availability, energy flowing within 30 s of a tap (p90), and no duplicate or wrong charge left unresolved.",
+    ],
+    approach: [
+      "Chargers talk only to an OCPP gateway (WebSockets, schema checks, de-duplication, a command queue per charger); apps and the portal talk only to the core API and a real-time hub.",
+      "Java 25, Spring Boot 4 and Spring Modulith for the core; PostgreSQL as the record, with a double-entry ledger; Valkey for locks, rate limits and the idempotency cache.",
+      "PayHere places a hold first; only the actual cost is captured and the rest is released.",
+      "Idempotency keys, OCPP message de-duplication, uniqueness rules in the database, connector locks and four layers of rate limits.",
+      "React Native with Expo for one iOS and Android app; Next.js for the Scan and Pay page.",
+    ],
+    tradeoffs: [
+      "Few moving parts at launch: a transactional outbox in PostgreSQL and Valkey Streams for telemetry, with Kafka kept as the path to scale.",
+      "OCPP 1.6 cannot show prices on the charger, so prices are in the app, on the web page and on a decal at the charger.",
+      "RFID card numbers identify a card but do not prove who holds it, so cards get spending caps, an alert on every use and instant blocking.",
+      "AWS Mumbai, the closest full AWS region to Sri Lanka, checked against the data protection rules on transfers.",
+    ],
+    result: [
+      "Requirements and the Phase 1 design were finished in December 2026.",
+      "The targets above are what the build will be tested against. Nothing is measured yet.",
+    ],
+    diagram: "metacharge",
+  },
 };

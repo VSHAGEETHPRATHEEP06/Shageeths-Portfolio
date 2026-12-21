@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { About } from "@/components/About";
 import { Contact } from "@/components/Contact";
+import { Decisions } from "@/components/Decisions";
 import { Experience } from "@/components/Experience";
 import { Hero, Marquee } from "@/components/Hero";
 import { Research } from "@/components/Research";
 import { Shipping } from "@/components/Shipping";
+import { Stack } from "@/components/Stack";
 import { JsonLd } from "@/components/JsonLd";
 import { Work } from "@/components/Work";
 import { homeSchema } from "@/lib/seo";
@@ -22,7 +24,9 @@ export default function Home() {
         <Work />
         <Shipping />
         <Experience />
+        <Stack />
         <Research />
+        <Decisions />
         <About />
         <Contact />
       </div>

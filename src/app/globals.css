@@ -2,7 +2,7 @@
 @import "@fontsource-variable/inter";
 @import "@fontsource-variable/jetbrains-mono";
 
-/* "Neural Field" design: near-black canvas, off-white type, one electric lime accent. */
+/* "Neural Field" design: near-black canvas, off-white type, one accent: the MetaSyntax logo blue. */
 :root {
   --bg: #050505;
   --surface: #101010;
@@ -14,8 +14,8 @@
   --fg-2: #a6a6a2;
   --fg-3: #6e6e6a;
   --fg-dim: #575754;
-  --lime: #d4ff3a;
-  --on-lime: #0a0a0a;
+  --accent: #0ecbf7;
+  --on-accent: #0a0a0a;
   --warning: #e8b931;
   --bezel: #000000;
 }
@@ -34,9 +34,9 @@
   --color-fg-2: var(--fg-2);
   --color-fg-3: var(--fg-3);
   --color-fg-dim: var(--fg-dim);
-  --color-lime: var(--lime);
-  --color-on-lime: var(--on-lime);
-  --color-brand: var(--lime);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-brand: var(--accent);
   --color-warning: var(--warning);
   --color-bezel: var(--bezel);
 
@@ -73,11 +73,11 @@
     -webkit-tap-highlight-color: transparent;
   }
   ::selection {
-    background: var(--lime);
-    color: var(--on-lime);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   :focus-visible {
-    outline: 2px solid var(--lime);
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
     border-radius: 6px;
   }
@@ -171,7 +171,7 @@
 }
 .js-reveal [data-reveal][data-shown] .tick { scale: 1; }
 
-/* The lime band: pauses on hover so it can be read. */
+/* The accent band: pauses on hover so it can be read. */
 .marquee:hover .marquee-track { animation-play-state: paused; }
 
 /* ---------- Motion ---------- */
