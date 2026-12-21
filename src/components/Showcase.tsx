@@ -5,15 +5,27 @@ import { Parallax } from "./motion/Parallax";
 import { PinScroll } from "./motion/PinScroll";
 import { ScrollShot } from "./motion/ScrollShot";
 import { TestReport } from "./Research";
+import { cn } from "./ui";
 
 /*
- * The pictures on each project page. Websites are held still once fully on screen while their
- * pages scroll inside the browser and phone; other tall screens scroll as they pass, and the
- * phones float over them at a different speed.
+ * The pictures on each project page. Websites and TruckETA's dashboards are held still once fully
+ * on screen while their pages scroll inside the frames; other tall screens scroll as they pass,
+ * and the phones float over them at a different speed.
  */
 
 const DESKTOP_SIZES = "(min-width: 1440px) 1180px, (min-width: 768px) 84vw, 100vw";
 const PHONE_SIZES = "(min-width: 768px) 300px, 34vw";
+
+/** A window onto a tall screenshot; PinScroll moves the page inside it while the block is pinned. */
+function PinPage({ shot, sizes, aspect }: { shot: Shot; sizes: string; aspect: string }) {
+  return (
+    <div className={cn("relative overflow-hidden motion-reduce:overflow-y-auto", aspect)}>
+      <div data-pin-page className="will-change-transform">
+        <Image src={shot.src} alt={shot.alt} sizes={sizes} placeholder="blur" className="block h-auto w-full" />
+      </div>
+    </div>
+  );
+}
 
 /**
  * A website: the desktop page in a browser window, the phone page in front of it. The block is
@@ -27,24 +39,34 @@ function Site({ url, desktop, phone, label, note }: { url: string; desktop: Shot
         <div className="relative pr-[12%] pb-[14%] md:pr-[16%] md:pb-[10%]">
           <div data-reveal="clip" suppressHydrationWarning>
             <BrowserFrame url={url}>
-              <div className="relative aspect-[16/10] overflow-hidden motion-reduce:overflow-y-auto">
-                <div data-pin-page className="will-change-transform">
-                  <Image src={desktop.src} alt={desktop.alt} sizes={DESKTOP_SIZES} placeholder="blur" className="block h-auto w-full" />
-                </div>
-              </div>
+              <PinPage shot={desktop} sizes={DESKTOP_SIZES} aspect="aspect-[16/10]" />
             </BrowserFrame>
           </div>
           <div data-pin-drift className="absolute right-0 bottom-0 w-[34%] max-w-[300px] md:w-[24%]">
             <div data-reveal="scale" suppressHydrationWarning className="[--d:450ms]">
               <PhoneFrame>
-                <div className="relative aspect-[390/844] overflow-hidden motion-reduce:overflow-y-auto">
-                  <div data-pin-page className="will-change-transform">
-                    <Image src={phone.src} alt={phone.alt} sizes={PHONE_SIZES} placeholder="blur" className="block h-auto w-full" />
-                  </div>
-                </div>
+                <PinPage shot={phone} sizes={PHONE_SIZES} aspect="aspect-[390/844]" />
               </PhoneFrame>
             </div>
           </div>
+        </div>
+        <figcaption data-reveal suppressHydrationWarning>
+          <Caption label={label}>{note}</Caption>
+        </figcaption>
+      </figure>
+    </PinScroll>
+  );
+}
+
+/** One browser window on its own, held still the same way while its page scrolls inside. */
+function PinnedBrowser({ url, shot, label, note, className }: { url: string; shot: Shot; label: string; note: string; className?: string }) {
+  return (
+    <PinScroll>
+      <figure className={cn("flex w-full max-w-[calc((100svh-200px)*1.6)] flex-col gap-5", className)}>
+        <div data-reveal="clip" suppressHydrationWarning>
+          <BrowserFrame url={url}>
+            <PinPage shot={shot} sizes={DESKTOP_SIZES} aspect="aspect-[16/10]" />
+          </BrowserFrame>
         </div>
         <figcaption data-reveal suppressHydrationWarning>
           <Caption label={label}>{note}</Caption>
@@ -85,30 +107,19 @@ function TruckEta() {
   const { grafana, trace } = shots.trucketa;
   return (
     <div className="flex flex-col gap-16 md:gap-24">
-      <figure className="flex flex-col gap-5">
-        <div data-reveal="clip" suppressHydrationWarning>
-          <BrowserFrame url="localhost:3000 · Grafana · TruckETA">
-            <ScrollShot className="aspect-[16/10]">
-              <Image src={grafana.src} alt={grafana.alt} sizes={DESKTOP_SIZES} placeholder="blur" className="block h-auto w-full" />
-            </ScrollShot>
-          </BrowserFrame>
-        </div>
-        <figcaption data-reveal suppressHydrationWarning>
-          <Caption label="Grafana">Fixes in and updates out, latency, Kafka lag and service health during a local run. From the repository&apos;s docs.</Caption>
-        </figcaption>
-      </figure>
-      <figure className="flex flex-col gap-5 md:ml-[18%]">
-        <Parallax y={40}>
-          <div data-reveal="clip" suppressHydrationWarning>
-            <BrowserFrame url="localhost:3000 · Grafana · Tempo">
-              <Image src={trace.src} alt={trace.alt} sizes="(min-width: 768px) 70vw, 100vw" placeholder="blur" className="block h-auto w-full" />
-            </BrowserFrame>
-          </div>
-        </Parallax>
-        <figcaption data-reveal suppressHydrationWarning>
-          <Caption label="Tempo">One GPS fix followed through all five services, from the simulator to the live map.</Caption>
-        </figcaption>
-      </figure>
+      <PinnedBrowser
+        url="localhost:3000 · Grafana · TruckETA"
+        shot={grafana}
+        label="Grafana"
+        note="Fixes in and updates out, latency, Kafka lag and service health during a local run. From the repository's docs."
+      />
+      <PinnedBrowser
+        url="localhost:3000 · Grafana · Tempo"
+        shot={trace}
+        label="Tempo"
+        note="One GPS fix followed through all five services, from the simulator to the live map."
+        className="md:ml-auto md:w-[82%]"
+      />
     </div>
   );
 }
